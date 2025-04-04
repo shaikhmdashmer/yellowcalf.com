@@ -1,0 +1,1 @@
+export const WPBACKEND_WEBSITE_URL = 'https://yellowcalfwp.gridspective.com/';

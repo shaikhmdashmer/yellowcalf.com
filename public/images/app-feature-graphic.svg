@@ -1,0 +1,14 @@
+<svg width="179" height="179" viewBox="0 0 179 179" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path opacity="0.7" fill-rule="evenodd" clip-rule="evenodd" d="M20 0H179V159L136 129V43H50L20 0Z" fill="url(#paint0_linear_114_150)"/>
+<path opacity="0.7" fill-rule="evenodd" clip-rule="evenodd" d="M0 20H159V179L116 149V63H30L0 20Z" fill="url(#paint1_linear_114_150)"/>
+<defs>
+<linearGradient id="paint0_linear_114_150" x1="178.997" y1="79.5279" x2="20.0153" y2="79.5279" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FE6F01"/>
+<stop offset="1" stop-color="#FEB800"/>
+</linearGradient>
+<linearGradient id="paint1_linear_114_150" x1="158.997" y1="99.5279" x2="0.0152935" y2="99.5279" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FE6F01"/>
+<stop offset="1" stop-color="#FEB800"/>
+</linearGradient>
+</defs>
+</svg>
