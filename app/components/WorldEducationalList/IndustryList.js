@@ -476,8 +476,30 @@ export default function IndustryList() {
                             </div> */}
                         </div>
                     </div>
+                    
                 </div>
             )}
+<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <div className="row">
+    <div className="col-12 col-lg-12 text-center">
+      <br />
+      <p className="text-base sm:text-lg md:text-xl">
+        Seeking a career in the information technology sector? Start your journey and engage with top industry positions today. To boost your professional path.
+      </p>
+    </div>
+
+    <div className="col-12 d-flex justify-content-center mt-4 mb-4">
+      <a
+        href="https://lywo.cloudxperte.com/#/login"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-white bg-primary border-0 py-2 px-6 focus:outline-none hover:bg-orange-600 rounded-full text-lg"
+      >
+        Apply now
+      </a>
+    </div>
+  </div>
+</div>
 
             {/* CTA Section */}
             <section className="w-full bg-gray-100 py-16 relative isolate overflow-hidden">
