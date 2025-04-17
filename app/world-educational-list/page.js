@@ -50,6 +50,7 @@ export default function WorldEducationalList() {
     return (
         <div>
             <AdvancedEducationSearch />
+            
         </div>
     );
 }

@@ -40,6 +40,7 @@ export default function Header() {
                 { label: "Educational Apps", href: "https://educationalmobileapps.com/educational-app/?utm_source=edsys_home_pg&utm_medium=menu_drop_dir_btn&utm_campaign=lead-gen" },
                 { label: "EdTech Apps", href: "https://educationalmobileapps.com/edtech-apps/?utm_source=edsys_home_pg&utm_medium=menu_drop_dir_btn&utm_campaign=lead-gen" },
                 { label: "World Educational List", href: "/world-educational-list" },
+                { label: "Industry List", href: "/list-of-industries-and-sectors" },
             ]
         },
         {
