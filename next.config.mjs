@@ -4,7 +4,8 @@ const nextConfig = {
         remotePatterns: [
             {
                 protocol: 'https',
-                hostname: 'yellowcalfwp.gridspective.com',
+                // hostname: 'yellowcalfwp.gridspective.com',
+                hostname: 'wp.yellowcalf.com',
                 port: '',
             },
         ],

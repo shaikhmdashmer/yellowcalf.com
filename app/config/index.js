@@ -1,1 +1,1 @@
-export const WPBACKEND_WEBSITE_URL = 'https://yellowcalfwp.gridspective.com/';
+export const WPBACKEND_WEBSITE_URL = 'https://wp.yellowcalf.com/';

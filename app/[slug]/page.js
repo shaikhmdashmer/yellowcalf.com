@@ -15,17 +15,17 @@ export async function generateStaticParams() {
     body: JSON.stringify({
       query: `
         query GetAllSlugs {
-          pages {
+          pages(first: 100) {
             nodes {
               slug
             }
           }
-          posts {
+          posts(first: 100) {
             nodes {
               slug
             }
           }
-          categories {
+          categories(first: 100) {
             nodes {
               slug
             }
@@ -130,7 +130,6 @@ export default async function PagePostCategory({ params }) {
             page(id: "${slug}", idType: URI) {
               title
               slug
-              excerpt
               featuredImage {
                 node {
                   sourceUrl
@@ -191,6 +190,8 @@ export default async function PagePostCategory({ params }) {
     }
 
     const { data } = await response.json();
+
+    console.log('page data', data)
 
     // If it's a page
     if (data?.page?.slug === slug) {
