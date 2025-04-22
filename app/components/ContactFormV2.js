@@ -1,12 +1,18 @@
 "use client"; // Enable client component
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import PhoneInput from 'react-phone-input-2'
+import 'react-phone-input-2/lib/style.css'
 
 export default function ContactFormV2() {
+    const [userLive, setLiveLocation] = useState(null);
+    console.log(userLive);
+    const [phoneField, setPhoneField] = useState("");
     const [formData, setFormData] = useState({
+        country_name: "",
         user_name: "",
         user_mail: "",
-        user_location: "NA",
+        user_location: "Na",
         page_location: "/",
         user_mobile: "",
         user_subject: "",
@@ -15,6 +21,16 @@ export default function ContactFormV2() {
         website_source: "yellowcalf.com",
         apikey: "7dac0fcac909b349",
     });
+    
+    // Sync userLive and phoneField into formData
+    useEffect(() => {
+        setFormData(prev => ({
+            ...prev,
+            user_location: userLive?.country_name || "Na",
+            user_mobile: phoneField,
+            country_name : userLive?.country_name || "Na"
+        }));
+    }, [userLive, phoneField]);
 
     const [loading, setLoading] = useState(false);
     const [responseMessage, setResponseMessage] = useState("");
@@ -24,7 +40,7 @@ export default function ContactFormV2() {
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData((prev) => ({
-            ...prev,
+            ...prev,  
             [name]: value,
         }));
     };
@@ -46,6 +62,7 @@ export default function ContactFormV2() {
             if (response.ok) {
                 setResponseMessage("Message sent successfully!");
                 setFormData({
+                    country_name: "",
                     user_name: "",
                     user_mail: "",
                     user_mobile: "",
@@ -68,7 +85,33 @@ export default function ContactFormV2() {
 
         setLoading(false);
     };
-
+    useEffect(() => {
+        fetch("https://api.testreveal.com:3013/api/get-client-location")
+          .then((response) => response.json())
+          .then((data) => {
+            console.log("UserLocation", data);
+            setLiveLocation(data);
+          })
+          .catch((error) => console.log(error));
+      }, []);
+      useEffect(() => {
+        const ip = "203.129.225.98";  // Replace this if dynamic
+        const accessKey = "82ef51789ae7b253f10d71b6885bade5";
+    
+        async function fetchLocation() {
+            try {
+                const response = await fetch(`https://api.ipstack.com/${ip}?access_key=${accessKey}`);
+                const data = await response.json();
+                console.log("UserLocation", data);
+                setLiveLocation(data);
+            } catch (error) {
+                console.error("Error fetching IP location:", error);
+            }
+        }
+    
+        fetchLocation();
+    }, []);
+    
     return (
         <div>
             <h2 className="text-gray-900 text-2xl mb-5 font-medium title-font">Get in touch with Us</h2>
@@ -112,7 +155,7 @@ export default function ContactFormV2() {
                 </div>
                 <div className="relative mb-4">
                     <label htmlFor="user_mobile" className="leading-7 text-sm text-gray-600">Phone Number</label>
-                    <input
+                    {/* <input
                         type="text"
                         id="user_mobile"
                         name="user_mobile"
@@ -120,7 +163,29 @@ export default function ContactFormV2() {
                         onChange={handleChange}
                         className="w-full bg-white rounded border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
                         required
-                    />
+                    /> */}
+                    {/* <PhoneInput
+                       country={'us'}
+                       value={formData.user_mobile}
+                       onChange={handleChange}
+                       containerStyle={{ width: '389px', height: '45px' }} // Wrapper size
+                       inputStyle={{ width: '100%', height: '45px' }}      // Input size
+                    //    className=" bg-white rounded border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 text-base outline-none text-gray-700  leading-8 transition-colors duration-200"
+                       required
+                    /> */}
+                    <PhoneInput
+                    country={userLive ? userLive.country_code.toLowerCase() : ''}
+                    containerStyle={{ width: '389px', height: '45px' }} // Wrapper size
+                    inputStyle={{ width: '100%', height: '45px' }}      // Input size
+                    enableSearch={true}
+                    type="text"
+                    id="phonefield"
+                    name="phonefield"
+                    aria-describedby="inputGroupPrepend"
+                    onChange={(e) => setPhoneField(e)}
+                    placeholder="Phone Number"
+                    required
+                  />
                 </div>
                 <div className="relative mb-4">
                     <label htmlFor="user_message" className="leading-7 text-sm text-gray-600">Message</label>
